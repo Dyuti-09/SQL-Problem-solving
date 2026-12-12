@@ -1,0 +1,59 @@
+In this SQL exercise we will be looking into a scenerio Operations needed a list of companies that had a Lead Manager assigned, but zero active employees onboarded—either due to delayed hiring or an incomplete HR data load.
+For example :
+A table "Company" has its Company_code and Founder:
+C1	A
+C3	C
+C2	B
+C4	D
+C6	G
+C11	H
+C7	E
+Every company has a lead manager,
+LM2	C1
+LM1	C10
+LM4	C2
+LM3	C4
+LM5	C11
+LM6	C7
+LM8	C5
+Every lead manager of the company is backed by a senior manager,
+SM3	LM2	C1
+SM1	LM1	C10
+SM3	LM4	C2
+SM4	LM7	C4
+SM5	LM8	C11
+SM7	LM5	C6
+SM6	LM6	C7
+Every senior manager is reported by a manager
+M3	SM3	  LM2	  C1
+M2	SM1	  LM10	C10
+M1	SM12	LM24	C2
+M4	SM4	  LM3	  C4
+M5	SM8	  LM1	  C10
+M6	SM11	LM14	C2
+M7	SM14	LM33	C4
+And under every manager multiple employees are staffed, you will find a NA in one of the rows, that denotes the problem area.
+E1	M3	SM3	  LM5	  C1
+E3	M2	SM1	  LM10	C11
+E2	M1	SM3	  LM1	  C2
+E4	M4	SM4	  LM2	  C4
+E5	M4	SM4	  LM2	  C4
+E10	M5	SM6	  LM3	  C10
+E15	M6	SM5	  LM1	  C2
+E7	M7	SM14	LM2	  C4
+E13	M2	SM1	  LM10	C11
+E21	M1	SM3	  LM1	  C2
+NA	M3	SM3	  LM4	  C3
+
+Using this following query you can validate leadership from heirarchical source and isolate zero staff records using.
+
+Select 
+c1.company_code,
+c1.founder
+from Company_1 c1 
+inner join Employee_1 e1 ON
+c1.company_code = e1.company_code
+where 
+e1.employee_code is null and e1.lead_manager_code is not null
+;
+
