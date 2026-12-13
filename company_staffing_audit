@@ -56,4 +56,26 @@ c1.company_code = e1.company_code
 where 
 e1.employee_code is null and e1.lead_manager_code is not null
 ;
+Explanation
+------------------
+1. Select 
+   c1.company_code,
+   c1.founder
+   from Company_1 c1 
+This will fetch the company_code and founder from the table "Company". You can add an alias like c1 for Company table to reduce confusion and be specific.
 
+2. inner join Employee_1 e1 ON
+   c1.company_code = e1.company_code
+
+This function will provide the company_code and founder from the two tables Company and Employee based on the common company_code.
+Note: "Inner join" is used when we want to join two tables based on their matching rows of the selected column.
+Note: "On" funtion is used to define the common columns of the two tables . In this query we can see company_code is the common column for both the tables.
+e1 is the name of the alias used for the table employee.
+
+3. where 
+   e1.employee_code is null and e1.lead_manager_code is not null;
+
+Set a condition using 'where' clause to pull the data(company_code, founder) that has no employee yet (null) but has a lead_manager(not null)
+
+We can run this query on a daily level using stored procedure , thereby automating the staff auditing process.
+This will enable recruitment team to carry out hiring process effectively.
